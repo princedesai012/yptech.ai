@@ -35,10 +35,10 @@ export function PageLoader() {
             <Image
               src="/logo.png"
               alt="YPTECH.AI"
-              width={220}
-              height={72}
+              width={300}
+              height={96}
               priority
-              className="h-14 w-auto object-contain sm:h-16"
+              className="h-20 w-auto object-contain sm:h-24"
             />
             <div className="h-[2px] w-40 overflow-hidden rounded-full bg-[#0A1020]">
               <motion.div

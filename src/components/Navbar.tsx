@@ -41,10 +41,10 @@ export function Navbar() {
           <Image
             src="/logo.png"
             alt="YPTECH.AI"
-            width={160}
-            height={48}
+            width={260}
+            height={80}
             priority
-            className="h-9 w-auto object-contain sm:h-10"
+            className="h-18 w-auto object-contain sm:h-18"
           />
         </a>
 

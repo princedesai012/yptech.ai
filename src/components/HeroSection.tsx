@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
 import { ArrowRight, ArrowDownRight } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 
@@ -140,16 +139,7 @@ export function HeroSection() {
           className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-6"
         >
           <div className="flex items-center gap-4">
-            <Image
-              src="/logo.png"
-              alt="YPTECH.AI Official Logo"
-              width={130}
-              height={40}
-              priority
-              className="h-7 w-auto object-contain sm:h-8"
-            />
-            <span className="hidden h-4 w-px bg-white/15 sm:inline-block" />
-            <span className="hidden text-[11px] font-medium tracking-[0.26em] text-[#929CAF] uppercase sm:inline-block">
+            <span className="text-[11px] font-medium tracking-[0.26em] text-[#929CAF] uppercase">
               INNOVATE • AUTOMATE • GROW
             </span>
           </div>

@@ -21,9 +21,9 @@ export function Footer() {
             <Image
               src="/logo.png"
               alt="YPTECH.AI"
-              width={160}
-              height={48}
-              className="h-10 w-auto object-contain"
+              width={280}
+              height={88}
+              className="h-16 w-auto object-contain sm:h-20"
             />
             <p className="mt-4 text-xs font-semibold tracking-[0.22em] text-[#00D4FF] uppercase">
               {siteConfig.tagline}
