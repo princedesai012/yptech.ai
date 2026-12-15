@@ -78,6 +78,21 @@ const stories: ProjectStory[] = [
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     liveUrl: "https://reetraag.vercel.app/",
   },
+  {
+    id: "automation-showcase-4",
+    name: "Custom AI Workflow",
+    category: "AI Automation Demo",
+    messBefore:
+      "Repetitive manual steps across tools slowed down daily execution and required constant human handoffs.",
+    whatWeBuilt:
+      "An end-to-end automated workflow that connects inputs, processes tasks, and delivers structured outputs with minimal oversight.",
+    whatChanged:
+      "Replaced manual copy-paste and status tracking with a single reliable, repeatable automation pipeline.",
+    whatWentWrong:
+      "Edge-case inputs initially stalled the pipeline. We added validation guards and clean fallback handling.",
+    stack: ["Python", "TypeScript", "AI Agents", "Automation"],
+    videoSrc: "/demos/demo-4.mp4",
+  },
 ];
 
 export function ProjectsSection() {

@@ -121,28 +121,25 @@ export function CapabilitiesSection() {
                 >
                   <div className="flex items-center gap-5">
                     <span
-                      className={`font-display text-xs font-semibold tracking-[0.2em] transition-colors ${
-                        isActive ? "text-[#00D4FF]" : "text-[#929CAF]/60"
-                      }`}
+                      className={`font-display text-xs font-semibold tracking-[0.2em] transition-colors ${isActive ? "text-[#00D4FF]" : "text-[#929CAF]/60"
+                        }`}
                     >
                       {cap.id}
                     </span>
                     <span
-                      className={`font-display text-xl font-semibold transition-colors sm:text-2xl ${
-                        isActive
-                          ? "text-[#F5F8FF]"
-                          : "text-[#929CAF] group-hover:text-[#F5F8FF]"
-                      }`}
+                      className={`font-display text-xl font-semibold transition-colors sm:text-2xl ${isActive
+                        ? "text-[#F5F8FF]"
+                        : "text-[#929CAF] group-hover:text-[#F5F8FF]"
+                        }`}
                     >
                       {cap.title}
                     </span>
                   </div>
                   <ArrowUpRight
-                    className={`h-4 w-4 transition-all ${
-                      isActive
-                        ? "translate-x-0 text-[#00D4FF] opacity-100"
-                        : "-translate-x-2 text-[#929CAF] opacity-0 group-hover:translate-x-0 group-hover:opacity-60"
-                    }`}
+                    className={`h-4 w-4 transition-all ${isActive
+                      ? "translate-x-0 text-[#00D4FF] opacity-100"
+                      : "-translate-x-2 text-[#929CAF] opacity-0 group-hover:translate-x-0 group-hover:opacity-60"
+                      }`}
                   />
                 </button>
               );
