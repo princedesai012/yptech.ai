@@ -148,49 +148,91 @@ export function HeroSection() {
           </span>
         </motion.div>
 
-        {/* Asymmetric Headline */}
-        <motion.h1
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display max-w-5xl text-[2.5rem] font-bold leading-[1.03] tracking-[-0.03em] text-[#F5F8FF] sm:text-6xl md:text-7xl lg:text-[4.75rem]"
-        >
-          WE AUTOMATE ORDER, INVENTORY
-          <br />
-          <span className="text-[#929CAF]">
-            &amp; FOLLOW-UP WORK.
-          </span>
-        </motion.h1>
-
-        {/* Bottom split: Supporting copy + Magnetic CTAs */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-12"
-        >
-          <p className="max-w-xl text-base leading-relaxed text-[#929CAF] sm:text-lg lg:col-span-6">
-            Built for small manufacturers and traders tired of messy WhatsApp
-            orders, manual Excel sheets, and missed follow-ups.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 lg:col-span-6 lg:justify-end">
-            <MagneticButton
-              href="#contact"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#F5F8FF] px-8 py-4 text-sm font-semibold text-[#05070D] transition-all hover:bg-[#1677FF] hover:text-[#F5F8FF]"
+        {/* Asymmetric Headline + Above-the-fold Live Demo Stage */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <motion.h1
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-[2.4rem] font-bold leading-[1.03] tracking-[-0.03em] text-[#F5F8FF] sm:text-5xl md:text-6xl lg:text-[4.1rem]"
             >
-              Let&apos;s Build Something
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </MagneticButton>
+              WE AUTOMATE ORDER, INVENTORY
+              <br />
+              <span className="text-[#929CAF]">
+                &amp; FOLLOW-UP WORK.
+              </span>
+            </motion.h1>
 
-            <MagneticButton
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0A1020]/60 px-7 py-4 text-sm font-medium text-[#F5F8FF] backdrop-blur-md transition-colors hover:border-[#00D4FF]/50 hover:bg-[#0A1020]"
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 max-w-xl text-base leading-relaxed text-[#929CAF] sm:text-lg"
             >
-              Explore Our Work
-            </MagneticButton>
+              Built for small manufacturers and traders tired of messy WhatsApp
+              orders, manual Excel sheets, and missed follow-ups.
+            </motion.p>
+
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-9 flex flex-wrap items-center gap-4"
+            >
+              <MagneticButton
+                href="#contact"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#F5F8FF] px-7 py-3.5 text-sm font-semibold text-[#05070D] transition-all hover:bg-[#1677FF] hover:text-[#F5F8FF]"
+              >
+                Let&apos;s Build Something
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </MagneticButton>
+
+              <MagneticButton
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0A1020]/60 px-7 py-3.5 text-sm font-medium text-[#F5F8FF] backdrop-blur-md transition-colors hover:border-[#00D4FF]/50 hover:bg-[#0A1020]"
+              >
+                Explore Our Work
+              </MagneticButton>
+            </motion.div>
           </div>
-        </motion.div>
+
+          {/* Right: Above-the-fold Live Demo Reel */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
+          >
+            <a
+              href="#projects"
+              className="group block overflow-hidden rounded-2xl border border-white/15 bg-[#05070D]/90 shadow-[0_0_60px_-20px_rgba(22,119,255,0.35)] transition-colors hover:border-[#1677FF]/60"
+            >
+              <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0A1020]/80 px-4 py-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#1677FF]" />
+                  <span className="font-display text-[11px] font-semibold tracking-[0.18em] text-[#F5F8FF] uppercase">
+                    Live System // CutFlow AI
+                  </span>
+                </div>
+                <span className="text-[11px] text-[#929CAF] group-hover:text-[#F5F8FF]">
+                  Watch all demos →
+                </span>
+              </div>
+              <div className="aspect-video w-full bg-[#05070D]">
+                <video
+                  src="/demos/demo-1.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </a>
+          </motion.div>
+        </div>
       </div>
 
       {/* Bottom scroll cue */}

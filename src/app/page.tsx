@@ -22,14 +22,14 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <LiveOrderDemo />
-        <BrandStatement />
-        <CapabilitiesSection />
         <ProjectsSection />
+        <LiveOrderDemo />
+        <CapabilitiesSection />
+        <TimeEstimator />
         <ApproachSection />
         <TechEcosystemSection />
-        <TimeEstimator />
         <WhyYptechSection />
+        <BrandStatement />
         {/* <FoundersSection /> */}
         <ContactSection />
       </main>
