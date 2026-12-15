@@ -30,7 +30,7 @@ const stories: ProjectStory[] = [
     whatWentWrong:
       "Early runs clipped mid-sentence when background noise spiked. We added speech-boundary padding and a two-pass audio energy threshold to keep cuts natural.",
     stack: ["Python", "AI Agents", "FFmpeg", "OpenAI"],
-    videoSrc: "/demos/demo-1.mp4",
+    videoSrc: "/demos/demo-2.mp4",
   },
   {
     id: "agy-bridge",
@@ -45,7 +45,7 @@ const stories: ProjectStory[] = [
     whatWentWrong:
       "Webhook retries initially caused duplicate command execution on slow connections. We added idempotency keys per message ID to guarantee single execution.",
     stack: ["Node.js", "TypeScript", "WhatsApp API", "Webhooks"],
-    videoSrc: "/demos/demo-2.mp4",
+    videoSrc: "/demos/demo-1.mp4",
   },
   {
     id: "tubepilot",
@@ -124,11 +124,10 @@ export function ProjectsSection() {
                   setActiveIdx(idx);
                   setIsPlaying(true);
                 }}
-                className={`rounded-full border px-5 py-2.5 text-sm font-medium transition-all ${
-                  isActive
-                    ? "border-[#1677FF] bg-[#1677FF]/20 text-[#F5F8FF]"
-                    : "border-white/10 bg-[#05070D]/70 text-[#929CAF] hover:border-white/25 hover:text-[#F5F8FF]"
-                }`}
+                className={`rounded-full border px-5 py-2.5 text-sm font-medium transition-all ${isActive
+                  ? "border-[#1677FF] bg-[#1677FF]/20 text-[#F5F8FF]"
+                  : "border-white/10 bg-[#05070D]/70 text-[#929CAF] hover:border-white/25 hover:text-[#F5F8FF]"
+                  }`}
               >
                 <span className="mr-2 text-xs text-[#1677FF]">0{idx + 1}</span>
                 {s.name}
