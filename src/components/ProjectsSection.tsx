@@ -13,7 +13,8 @@ interface ProjectStory {
   whatChanged: string;
   whatWentWrong: string;
   stack: string[];
-  videoSrc: string;
+  videoSrc?: string;
+  liveUrl?: string;
 }
 
 const stories: ProjectStory[] = [
@@ -61,6 +62,21 @@ const stories: ProjectStory[] = [
       "Large video files timed out on standard single-request uploads. We switched to chunked resumable uploads with automatic retry backoff.",
     stack: ["Python", "YouTube Data API", "Gemini", "Automation"],
     videoSrc: "/demos/demo-3.mp4",
+  },
+  {
+    id: "reetraag",
+    name: "ReetRaag",
+    category: "Custom Web Platform",
+    messBefore:
+      "Traditional brand presence and catalog discovery were fragmented, making it difficult for visitors to explore collections smoothly on mobile and desktop.",
+    whatWeBuilt:
+      "A fast, responsive web experience built with modern frontend architecture, clean visual hierarchy, and seamless navigation.",
+    whatChanged:
+      "Delivered a cohesive digital storefront and brand experience live at reetraag.vercel.app with fast page loads and mobile-first usability.",
+    whatWentWrong:
+      "Initial media-heavy layouts slowed down mobile rendering. We optimized asset loading and responsive layout shifts for smooth performance.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    liveUrl: "https://reetraag.vercel.app/",
   },
 ];
 
@@ -205,67 +221,97 @@ export function ProjectsSection() {
                   ))}
                 </div>
                 <a
-                  href="#contact"
+                  href={active.liveUrl || "#contact"}
+                  target={active.liveUrl ? "_blank" : undefined}
+                  rel={active.liveUrl ? "noopener noreferrer" : undefined}
                   className="group inline-flex items-center gap-2 text-sm font-semibold text-[#F5F8FF] transition-colors hover:text-[#1677FF]"
                 >
-                  Automate a workflow like this
+                  {active.liveUrl ? "Visit Live Site" : "Automate a workflow like this"}
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </div>
             </div>
 
-            {/* Right: Screen Recording */}
+            {/* Right: Screen Recording or Live Site Preview */}
             <div className="lg:col-span-6 lg:sticky lg:top-28">
-              <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#05070D]">
-                <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0A1020]/80 px-5 py-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="h-2 w-2 rounded-full bg-[#1677FF]" />
-                    <span className="font-display text-xs font-semibold tracking-[0.18em] text-[#F5F8FF] uppercase">
-                      {active.name} // Screen Recording
-                    </span>
+              {active.videoSrc ? (
+                <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#05070D]">
+                  <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0A1020]/80 px-5 py-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="h-2 w-2 rounded-full bg-[#1677FF]" />
+                      <span className="font-display text-xs font-semibold tracking-[0.18em] text-[#F5F8FF] uppercase">
+                        {active.name} // Screen Recording
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={togglePlay}
+                        aria-label={isPlaying ? "Pause demo" : "Play demo"}
+                        className="rounded-md border border-white/10 p-1.5 text-[#929CAF] transition-colors hover:border-[#1677FF] hover:text-[#F5F8FF]"
+                      >
+                        {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={toggleMute}
+                        aria-label={isMuted ? "Unmute demo" : "Mute demo"}
+                        className="rounded-md border border-white/10 p-1.5 text-[#929CAF] transition-colors hover:border-[#1677FF] hover:text-[#F5F8FF]"
+                      >
+                        {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setFullscreen(true)}
+                        aria-label="Expand demo"
+                        className="rounded-md border border-white/10 p-1.5 text-[#929CAF] transition-colors hover:border-[#1677FF] hover:text-[#F5F8FF]"
+                      >
+                        <Maximize2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={togglePlay}
-                      aria-label={isPlaying ? "Pause demo" : "Play demo"}
-                      className="rounded-md border border-white/10 p-1.5 text-[#929CAF] transition-colors hover:border-[#1677FF] hover:text-[#F5F8FF]"
-                    >
-                      {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={toggleMute}
-                      aria-label={isMuted ? "Unmute demo" : "Mute demo"}
-                      className="rounded-md border border-white/10 p-1.5 text-[#929CAF] transition-colors hover:border-[#1677FF] hover:text-[#F5F8FF]"
-                    >
-                      {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setFullscreen(true)}
-                      aria-label="Expand demo"
-                      className="rounded-md border border-white/10 p-1.5 text-[#929CAF] transition-colors hover:border-[#1677FF] hover:text-[#F5F8FF]"
-                    >
-                      <Maximize2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
 
-                <div className="relative aspect-video w-full bg-[#05070D]">
-                  <video
-                    ref={videoRef}
-                    key={active.videoSrc}
-                    src={active.videoSrc}
-                    autoPlay
-                    loop
-                    muted={isMuted}
-                    playsInline
-                    preload="metadata"
-                    className="h-full w-full object-cover"
-                  />
+                  <div className="relative aspect-video w-full bg-[#05070D]">
+                    <video
+                      ref={videoRef}
+                      key={active.videoSrc}
+                      src={active.videoSrc}
+                      autoPlay
+                      loop
+                      muted={isMuted}
+                      playsInline
+                      preload="metadata"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#05070D] p-8">
+                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                    <span className="font-display text-xs font-semibold tracking-[0.18em] text-[#1677FF] uppercase">
+                      Live Deployment
+                    </span>
+                    <span className="text-xs text-[#929CAF]">reetraag.vercel.app</span>
+                  </div>
+                  <h4 className="font-display mt-6 text-2xl font-bold text-[#F5F8FF]">
+                    {active.name}
+                  </h4>
+                  <p className="mt-2 text-sm text-[#929CAF]">
+                    {active.category}
+                  </p>
+                  {active.liveUrl && (
+                    <a
+                      href={active.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#F5F8FF] px-6 py-3 text-sm font-semibold text-[#05070D] transition-colors hover:bg-[#1677FF] hover:text-[#F5F8FF]"
+                    >
+                      Open Live Project
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </motion.div>
         </AnimatePresence>
